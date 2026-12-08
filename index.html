@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REDZONE Gaming</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo-container">
+        <div class="logo">REDZONE</div>
+        <div class="clock" id="liveClock">00:00:00</div>
+    </div>
+
+    <nav id="navLinks">
+        <a onclick="showPage('home')" class="active-link">Home</a>
+        <a onclick="showPage('store')">Store</a>
+        <a onclick="showPage('news')">News</a>
+        <a onclick="showPage('community')">Community</a>
+        <a onclick="showPage('about')">About</a>
+        <a onclick="showPage('assistance')">Support</a>
+        <a onclick="showPage('faq')">FAQ</a>
+        <a onclick="showPage('profile')">Profile<span class="nav-badge" id="navCartCount" style="display:none;">0</span></a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <section class="hero">
+        <div class="hero-content">
+            <h1>ENTER THE <span>GAME</span></h1>
+            <p>Welcome to REDZONE Gaming. Discover amazing games, explore new worlds and experience gaming like never before.</p>
+            <div class="card-actions">
+                <button class="btn" onclick="showPage('store')">Explore Games</button>
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Join Discord ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2 class="section-title">FEATURED GAMES</h2>
+        <div class="games" id="featuredList"></div>
+    </section>
+</div>
+
+<!-- STORE -->
+<div id="store" class="page">
+    <section class="container">
+        <h2 class="section-title">GAME STORE</h2>
+        <input class="search" id="gameSearch" placeholder="Search by game title or genre (e.g. RPG, Racing, Free)..." oninput="searchGames()">
+        <div class="games" id="gameList"></div>
+    </section>
+</div>
+
+<!-- NEWS -->
+<div id="news" class="page">
+    <section class="container">
+        <h2 class="section-title">LATEST NEWS</h2>
+        <div class="content-box" style="background: transparent; padding: 0; border: none;">
+            
+            <div class="news-item breaking">
+                <h3>🚨 BREAKING: GTA 6 Launches This Thursday!</h3>
+                <p><strong>November 17, 2026</strong> — The wait of the decade is officially over. Rockstar's Grand Theft Auto VI unlocks globally on Thursday, November 19 at Midnight. Pre-loads are officially live right now for PlayStation 5 and Xbox Series X|S. Make sure you have at least 212 GB of free space ready for Leonida!</p>
+                <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer" class="news-link">Visit Official Rockstar Games GTA VI Hub ↗</a>
+            </div>
+
+            <div class="news-item">
+                <h3>🏆 E-Sports Global Finals 2026</h3>
+                <p>Watch the top tier teams battle it out this weekend in the Apex Legends World Series. With a prize pool of over $5 Million, the stakes have never been higher.</p>
+                <a href="https://www.ea.com/games/apex-legends/compete" target="_blank" rel="noopener noreferrer" class="news-link">Official ALGS Tournament Schedule ↗</a>
+            </div>
+
+            <div class="news-item">
+                <h3>🚀 Cyberpunk 2077 Gets Major Mod Update</h3>
+                <p>The modding community strikes again. A new massively multiplayer mod has just hit the streets of Night City, allowing up to 64 players to cause absolute chaos in a fully synced server environment.</p>
+                <a href="https://www.cyberpunk.net" target="_blank" rel="noopener noreferrer" class="news-link">Explore Cyberpunk 2077 Official Site ↗</a>
+            </div>
+
+            <div class="news-item">
+                <h3>🎮 Next-Gen Hardware Announced</h3>
+                <p>Several major tech giants unveiled their next-generation VR headsets at the global tech summit yesterday, boasting 8K per-eye resolution and full haptic feedback integration.</p>
+                <a href="https://store.steampowered.com/vr" target="_blank" rel="noopener noreferrer" class="news-link">Browse SteamVR Hardware & Games ↗</a>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+
+<!-- COMMUNITY -->
+<div id="community" class="page">
+    <section class="container">
+        <div class="community-hero">
+            <div>
+                <div class="community-kicker">REDZONE PLAYER HUB</div>
+                <h1>YOUR SQUAD. <span style="color:#ff3b3b;">YOUR COMMUNITY.</span></h1>
+                <p>Meet players, share clutch moments, swap strategies and find your next squad. The lobby is open — jump into the conversation.</p>
+                <div style="margin-top:20px;">
+                    <button class="btn" onclick="document.getElementById('communityPostTitle').focus(); document.getElementById('communityComposer').scrollIntoView({behavior:'smooth', block:'center'});">Create a post</button>
+                </div>
+            </div>
+            <div class="community-stats">
+                <div class="community-stat"><strong id="communityPostCount">0</strong><span>Discussions</span></div>
+                <div class="community-stat"><strong id="communityMemberCount">0</strong><span>Channel joins</span></div>
+                <div class="community-stat"><strong>24/7</strong><span>Game talk</span></div>
+            </div>
+        </div>
+
+        <div class="community-layout">
+            <main>
+                <div class="community-panel community-composer" id="communityComposer">
+                    <h3>⚡ Start a conversation</h3>
+                    <input type="text" id="communityPostTitle" maxlength="90" placeholder="Give your post a title...">
+                    <textarea id="communityPostBody" maxlength="700" placeholder="What's happening, player? Share a tip, ask a question or find teammates..."></textarea>
+                    <div class="community-compose-row">
+                        <div>
+                            <select id="communityPostCategory" aria-label="Post category">
+                                <option value="General Chat">General Chat</option>
+                                <option value="Looking for Squad">Looking for Squad</option>
+                                <option value="Tips & Guides">Tips & Guides</option>
+                                <option value="Highlights">Highlights</option>
+                            </select>
+                            <div class="community-compose-note">Posts are saved on this device in this demo.</div>
+                        </div>
+                        <button class="btn" onclick="createCommunityPost()">Post to Community</button>
+                    </div>
+                </div>
+
+                <div class="community-compose-row" style="margin-bottom:8px;">
+                    <h2 class="section-title" style="margin:0;">COMMUNITY FEED</h2>
+                    <input class="community-search" id="communitySearch" style="max-width:240px; margin:0;" placeholder="Search discussions..." oninput="renderCommunityFeed()">
+                </div>
+                <div class="community-filters" id="communityFilters">
+                    <button class="community-filter active" onclick="setCommunityFilter('All Posts', this)">All Posts</button>
+                    <button class="community-filter" onclick="setCommunityFilter('Looking for Squad', this)">Looking for Squad</button>
+                    <button class="community-filter" onclick="setCommunityFilter('Tips & Guides', this)">Tips & Guides</button>
+                    <button class="community-filter" onclick="setCommunityFilter('Highlights', this)">Highlights</button>
+                </div>
+                <div id="communityFeed" aria-live="polite"></div>
+            </main>
+
+            <aside>
+                <div class="community-panel">
+                    <h3>🎮 Game channels</h3>
+                    <p>Pick your corner of REDZONE and find players who love the same games.</p>
+                    <div class="community-channel">
+                        <div class="community-channel-info"><div class="community-channel-icon">🚗</div><div><strong>GTA & Open World</strong><span>Free roam, missions and crews</span></div></div>
+                        <button class="community-join" data-channel="GTA & Open World" onclick="toggleCommunityJoin(this)">Join</button>
+                    </div>
+                    <div class="community-channel">
+                        <div class="community-channel-info"><div class="community-channel-icon">🎯</div><div><strong>FPS & Battle Royale</strong><span>Ranked, tactics and squad-ups</span></div></div>
+                        <button class="community-join" data-channel="FPS & Battle Royale" onclick="toggleCommunityJoin(this)">Join</button>
+                    </div>
+                    <div class="community-channel">
+                        <div class="community-channel-info"><div class="community-channel-icon">🧙</div><div><strong>RPG & Adventure</strong><span>Builds, quests and discoveries</span></div></div>
+                        <button class="community-join" data-channel="RPG & Adventure" onclick="toggleCommunityJoin(this)">Join</button>
+                    </div>
+                    <div class="community-channel">
+                        <div class="community-channel-info"><div class="community-channel-icon">🏁</div><div><strong>Racing & Sports</strong><span>Lap times and friendly rivalry</span></div></div>
+                        <button class="community-join" data-channel="Racing & Sports" onclick="toggleCommunityJoin(this)">Join</button>
+                    </div>
+                </div>
+
+                <div class="community-panel">
+                    <h3>📅 Upcoming community events</h3>
+                    <div class="community-event">
+                        <div class="community-event-date">Friday · 7:00 PM</div>
+                        <strong>REDZONE Friday Squad Night</strong>
+                        <p>Team up, rotate games and meet new players. Bring your best callouts.</p>
+                        <button class="community-join" data-event="Friday Squad Night" onclick="toggleCommunityEvent(this)">I'm in</button>
+                    </div>
+                    <div class="community-event">
+                        <div class="community-event-date">Saturday · 5:00 PM</div>
+                        <strong>Clip of the Week</strong>
+                        <p>Share your cleanest clutch, funniest fail or most ridiculous win.</p>
+                        <button class="community-join" data-event="Clip of the Week" onclick="toggleCommunityEvent(this)">Count me in</button>
+                    </div>
+                    <div class="community-event">
+                        <div class="community-event-date">Sunday · 6:00 PM</div>
+                        <strong>Co-op Discovery Night</strong>
+                        <p>Find a partner and try something new from the REDZONE store.</p>
+                        <button class="community-join" data-event="Co-op Discovery Night" onclick="toggleCommunityEvent(this)">Join event</button>
+                    </div>
+                </div>
+
+                <div class="community-panel">
+                    <h3>🤝 Keep it player-friendly</h3>
+                    <ul class="community-guidelines">
+                        <li>Respect every player, whatever their skill level.</li>
+                        <li>No harassment, hate speech or personal attacks.</li>
+                        <li>Keep spoilers clearly labelled.</li>
+                        <li>Share helpful tips and give credit for clips.</li>
+                    </ul>
+                    <div class="community-local-note">Community activity in this standalone demo is stored locally in your browser. It is not a live shared forum.</div>
+                </div>
+            </aside>
+        </div>
+    </section>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+    <section class="container">
+        <h2 class="section-title">ABOUT US</h2>
+        <div class="content-box">
+            <h2>Welcome to REDZONE</h2>
+            <p>REDZONE is a gaming platform made for gamers. Our goal is to bring gaming fans together and make discovering games easier.</p>
+            <p>Explore games, discover new experiences and become part of our growing gaming community across PC and console ecosystems.</p>
+            <div class="external-links-bar">
+                <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm">Discord Community ↗</a>
+                <a href="https://www.twitch.tv" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Watch on Twitch ↗</a>
+                <a href="https://www.youtube.com/gaming" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">YouTube Gaming ↗</a>
+                <a href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">Steam Storefront ↗</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- ASSISTANCE -->
+<div id="assistance" class="page">
+    <section class="container">
+        <h2 class="section-title">SUPPORT</h2>
+        <div class="content-box">
+            <h2>Contact Support</h2>
+            <p>Need help with a game or your account? Send us a message or check official partner support portals below.</p>
+            <input type="text" id="supportName" placeholder="Your name">
+            <input type="email" id="supportEmail" placeholder="Your email">
+            <textarea id="supportMessage" placeholder="How can we help you today?" rows="5"></textarea>
+            <div class="card-actions">
+                <button class="btn" onclick="sendSupport()">Send Message</button>
+                <a href="https://help.steampowered.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Steam Support ↗</a>
+                <a href="https://support.rockstargames.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Rockstar Support ↗</a>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- FAQ -->
+<div id="faq" class="page">
+    <section class="container">
+        <h2 class="section-title">FAQ</h2>
+        <div class="content-box">
+            <h2>Frequently Asked Questions</h2>
+            <p><strong>1. What is REDZONE?</strong><br>REDZONE is a premier digital storefront where you can discover and purchase the latest games.</p>
+            <p><br><strong>2. Can I find free games?</strong><br>Yes! Our store features critically acclaimed free-to-play titles like <a href="https://store.steampowered.com/app/1172470" target="_blank" rel="noopener noreferrer" class="news-link">Apex Legends ↗</a> and <a href="https://store.steampowered.com/app/730" target="_blank" rel="noopener noreferrer" class="news-link">Counter-Strike 2 ↗</a>.</p>
+            <p><br><strong>3. How do I pre-order GTA 6?</strong><br>GTA 6 is available on the store tab right now! Pre-loads are currently active ahead of the November 19 launch. Check <a href="https://www.rockstargames.com/VI" target="_blank" rel="noopener noreferrer" class="news-link">Rockstar Games ↗</a> for platform specs.</p>
+            <p><br><strong>4. How can I contact support?</strong><br>Visit our Support page and fill out a ticket.</p>
+        </div>
+    </section>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="page">
+    <section class="container">
+        <h2 class="section-title">MY PROFILE</h2>
+
+        <!-- GamerTag Box -->
+        <div class="content-box">
+            <h2>Gamer Profile</h2>
+            <input type="text" id="username" placeholder="Enter your GamerTag">
+            <button class="btn" onclick="saveProfile()">Save Profile</button>
+            <p id="profileResult" style="margin-top: 15px; color: #ff3b3b; font-weight: bold;"></p>
+        </div>
+
+        <!-- Cart Section -->
+        <div class="content-box">
+            <h2>
+                <span>🛒 My Cart</span>
+                <span class="section-count" id="cartCountLabel">0 items</span>
+            </h2>
+            <div id="profileCartContainer"></div>
+        </div>
+
+        <!-- Wishlist Section -->
+        <div class="content-box">
+            <h2>
+                <span>♥ My Wishlist</span>
+                <span class="section-count" id="wishlistCountLabel">0 items</span>
+            </h2>
+            <div id="profileWishlistContainer"></div>
+        </div>
+    </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+    <div class="footer-links">
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+        <a href="https://www.youtube.com/gaming" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+        <a href="https://www.twitch.tv" target="_blank" rel="noopener noreferrer">Twitch ↗</a>
+        <a href="https://x.com" target="_blank" rel="noopener noreferrer">X (Twitter) ↗</a>
+        <a href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer">Steam ↗</a>
+        <a href="https://www.rockstargames.com" target="_blank" rel="noopener noreferrer">Rockstar Games ↗</a>
+    </div>
+    <p>© 2026 REDZONE GAMING | ALL RIGHTS RESERVED</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
